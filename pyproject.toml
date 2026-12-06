@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "website-audit-cli"
+version = "0.1.0"
+description = "Check a website for search, AI crawler and paid-traffic readiness from the command line."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Batuhan Erdal" }]
+dependencies = []
+keywords = ["seo", "technical-seo", "robots-txt", "llms-txt", "security-txt", "open-graph", "ai-crawlers"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP :: Site Management",
+]
+
+[project.urls]
+Homepage = "https://github.com/Haistia/website-audit-cli"
+Issues = "https://github.com/Haistia/website-audit-cli/issues"
+
+[project.scripts]
+website-audit = "website_audit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["website_audit*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
